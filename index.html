@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>龙声杰 · 业务规则演示</title>
+<style>*{box-sizing:border-box}body{margin:6vh auto;padding:0 20px;max-width:820px;color:#163147;background:#f1f6f7;font:16px/1.7 system-ui}small,b{color:#006961}section{padding:22px 28px;margin:20px 0;background:white;border-radius:14px}input,select,button{font:inherit;padding:6px 10px;border:1px solid #c4d3d8;border-radius:6px;margin:4px;width:115px}button{background:#006961;color:white;cursor:pointer;width:auto}output{display:block;background:#e7f6f2;margin-top:15px;padding:12px;color:#00564b}h2{margin:0;font-size:20px}</style>
+<small>龙声杰　 /　 交互作品集　 /　 合成数据 · 全程离线</small><h1>哪些任务需要人来判断？</h1>
+<section><h2>01　外贸询盘 · 同一家公司再次询价</h2><p>Zen 上次询价 10 件画框。试着修改数量、清空输入或切换来源，看销售该怎么处理。</p>
+<label>来源<select id="source"><option>z.example</option><option>other.example</option></select></label>
+<label>数量<input type="number" value="20" id="qty"></label><button id="judge">核验询盘</button><output id="lead"></output></section>
+<section><h2>02　闲鱼运营 · 任务异常处理</h2><p>模拟三个账号的独立任务。人工接管后自动回复暂停，失败任务可单独重试。重试成功为演示设定。</p>
+<div id="tasks"></div><button id="reset">重置演示</button></section>
+<section><h2>03　商品分镜 · 拍摄检查</h2><p>商家选择连衣裙，已拍正面镜头。</p><select id="category"><option>连衣裙</option><option>长裤</option></select><label><input style="width:auto" type="checkbox" id="side">已有侧面镜头</label><output id="shots"></output></section>
+<section><h2>04　回归评测 · 找出误判</h2><p>在本目录运行 python evaluate.py，查看 24 条合成样本中各类处理结果的通过数。修改 cases.csv 最后一行的数量即可构造失败。</p></section><small>仅演示业务规则，未连接真实账号、模型或 CRM。完整 24 条离线回归见 evaluate.py。</small>
+<script>
+const el=id=>document.getElementById(id);
+function decide(q,host){return host!=='z.example'?'复核 · 来源与登记域名不符':!(/^[1-9][0-9]*$/).test(q)?'补问 · 请确认采购数量':q==='10'?'重复 · 与首次询盘相同，保留原记录':'复核 · 数量从 10 改为 '+q+'，请销售确认新需求'}
+function judge(){el('lead').textContent=decide(el('qty').value,el('source').value)}
+el('judge').onclick=judge;el('qty').oninput=judge;el('source').onchange=judge;judge();
+function reset(){el('tasks').innerHTML='';for(const [title,status,action,result] of [['A　商品更新','请求失败','重试','已完成'],['B　买家咨询','自动回复中','人工接管','自动回复已暂停'],['C　订单处理','已完成','','']]){let row=document.createElement('output');row.textContent=title+'　｜　'+status;if(action){let btn=document.createElement('button');btn.textContent=action;btn.onclick=()=>{row.textContent=title+'　｜　'+result};row.append(btn)}el('tasks').append(row)}}el('reset').onclick=reset;reset();
+function plan(){el('shots').textContent=el('category').value!=='连衣裙'?'识别冲突 · 请商家确认品类':el('side').checked?'待剪辑 · 正面 → 侧面':'补拍或改写 · 缺侧面镜头'}
+el('category').onchange=el('side').onchange=plan;plan()
+</script></html>
