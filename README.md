@@ -1,8 +1,15 @@
 # 龙声杰 · AI 应用开发与产品交付
 
-我关注 AI 在业务流程里最容易出错的环节。比如，客户把 10 件改成 20 件，系统应该提醒销售，还是把消息当成重复询盘？
+我做过制造业 ERP、视频粗剪与电商工作流。这里收录了可以直接操作的产品案例、离线评测及示例代码。
 
-**[打开在线作品集](https://boehmerridings450-dot.github.io/boehmerridings450-dot/)**　·　[询盘核验](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#trade)　·　[多账号运营](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#commerce)　·　[商品分镜](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#creative)　·　[回归评测](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#eval)
+**[打开交互作品集](https://boehmerridings450-dot.github.io/boehmerridings450-dot/)**　·　[24 秒匹配回放](https://boehmerridings450-dot.github.io/boehmerridings450-dot/matching.mp4)
+
+| 推荐体验 | 可以检查什么 |
+| --- | --- |
+| [视频粗剪 · 匹配决策](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#cut) | 固定第一名得分，提高第二名得分，观察何时转人工 |
+| [ERP · 发货分摊](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#erp) | 两行相同物料，已发 12 件时检查两行余额 |
+| [企业知识检索 · Top K](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#search) | 查看 12 道离线题的目标章节排名，比较 Top 1 到 Top 5 |
+| [外贸销售 · 询盘去重](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#eval) | 查看数量变更导致的误判，比较修复前后的处理结果 |
 
 **[下载离线作品集](https://github.com/boehmerridings450-dot/boehmerridings450-dot/archive/HEAD.zip)** · 解压后双击 `index.html`，无需登录或 API Key。
 
