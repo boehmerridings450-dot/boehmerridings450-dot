@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERP 检索评测 · 龙声杰</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:24px;background:#f4f7fb;color:#18304b;font:15px/1.7 'Microsoft Yahei',sans-serif}section{padding:20px;background:white;border-radius:14px;margin:15px 0;border:1px solid #dae4ed;overflow:auto}button,select{padding:7px 11px;border:1px solid #c6d7e1;border-radius:8px;background:white;color:#185574;font:inherit;margin:4px;cursor:pointer}h1,h2{margin:6px 0}small,p{color:#526980}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:8px;border-bottom:1px solid #e3eaf0}th{font-size:13px}strong{color:#087466}.track{width:100px;display:inline-block;margin-left:12px;background:#e6eff9;height:9px;border-radius:4px}.track i{display:block;background:#12867f;height:100%;border-radius:4px}.lost{color:#b3472a}summary{cursor:pointer}header{background:#163653;padding:22px;color:white;border-radius:14px}header small{color:#a6e8de}header p{color:#ddeaf6}h2{font-size:18px}
+</style><header><small>RETRIEVAL LAB　 /　 龙声杰</small><h1>ERP 知识库检索对照实验</h1>
+<p>51 段文档 · 66 个文本块 · 12 道原题与 48 条合成改写</p></header>
+<section>题集<select id="set"><option>48 条改写</option><option>12 道原题</option><option>全部 60 条</option></select>
+查看前<select id="limit"><option>3</option><option>1</option><option>5</option><option>8</option></select>条结果
+<table><thead><tr><th>方法</th><th>目标章节命中数</th><th>命中率</th><th>MRR</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="recall"></p></section><section><h2>逐题核对排名 · 已隐去题面</h2>比较基线<select id="base"><option>BM25</option><option>双字覆盖</option><option>向量</option><option>混合</option></select>与重排序
+<select id="filter"><option>全部变化</option><option>新增命中</option><option>退步</option><option>均未命中</option><option>所有题目</option></select>
+<p id="summary"></p><table><thead><tr><th>问题</th><th>基线排名</th><th>重排后</th><th>变化</th></tr></thead><tbody id="details"></tbody></table></section>
+<section><details open><summary>实验口径与局限</summary>
+<p>固定 500 字切块、重叠 40 字。双字覆盖为原系统。BM25 使用中文双字和英文词，向量使用 BGE-small-zh-v1.5。混合检索按 RRF 融合两路排名（常数 60）。BGE-reranker-base 仅重排前 8 块。两个模型均为本地 ONNX 量化版。</p>
+<p>以包含指定章节的首个文本块计分。MRR 为首次命中排名倒数的均值，无结果按 0 计。改写题沿用原题的目标章节，公开版仅含匿名排名。各组问法相关，不能当作独立业务样本。未评估回答正确率或生产时延。</p></details></section>
+<script>const R={"\u53cc\u5b57\u8986\u76d6": [2, 3, 1, 1, 2, 1, 1, 4, 1, 2, 1, 1, 1, 2, 2, 0, 0, 10, 8, 10, 3, 1, 3, 4, 4, 1, 2, 18, 1, 2, 3, 2, 15, 3, 10, 30, 1, 1, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 7, 9, 3, 5, 1, 1, 1, 1], "BM25": [8, 3, 1, 2, 2, 1, 1, 4, 1, 1, 1, 1, 14, 3, 5, 0, 0, 15, 2, 2, 2, 1, 2, 1, 7, 1, 2, 17, 1, 3, 2, 9, 3, 3, 2, 37, 1, 1, 1, 2, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 13, 16, 8, 10, 1, 1, 1, 1], "\u5411\u91cf": [3, 3, 1, 6, 9, 12, 1, 14, 5, 2, 1, 1, 2, 3, 2, 2, 5, 1, 1, 3, 1, 1, 1, 1, 7, 6, 5, 20, 1, 15, 10, 2, 2, 23, 1, 8, 1, 1, 1, 1, 9, 12, 12, 13, 4, 7, 8, 7, 16, 14, 11, 13, 1, 1, 1, 3, 1, 1, 1, 1], "\u6df7\u5408": [4, 2, 1, 3, 2, 2, 1, 7, 2, 2, 1, 1, 5, 2, 2, 14, 26, 5, 1, 2, 1, 1, 1, 1, 2, 3, 2, 13, 1, 4, 2, 2, 2, 3, 1, 18, 1, 1, 1, 1, 6, 6, 6, 6, 1, 1, 2, 2, 2, 2, 6, 5, 4, 6, 2, 4, 1, 1, 1, 1], "\u91cd\u6392\u5e8f": [1, 2, 1, 3, 2, 1, 1, 4, 1, 2, 1, 1, 3, 1, 1, 14, 26, 1, 4, 3, 2, 1, 1, 1, 2, 3, 2, 13, 2, 4, 2, 4, 1, 1, 1, 18, 1, 1, 1, 2, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]},Q=Array.from({length:60},(_,i)=>i<12?"原题 "+(i+1):"主题 "+(1+Math.floor((i-12)/4))+" · 改写 "+(1+(i-12)%4)),$=id=>document.getElementById(id);
+function update(){
+let ids=Q.map((_,i)=>i).filter(i=>[$('set').selectedIndex===0&&i>=12,$('set').selectedIndex===1&&i<12,$('set').selectedIndex===2].some(Boolean));
+let k=Number($('limit').value),n=ids.length,hit=x=>x>0&&x<=k,base=R[$('base').value];
+$('scores').innerHTML=Object.entries(R).map(([name,r])=>{
+let h=ids.filter(i=>hit(r[i])).length,m=ids.reduce((v,i)=>v+(r[i]?1/r[i]:0),0)/n;
+return '<tr><td>'+name+'</td><td>'+h+' / '+n+'<span class="track"><i style="width:'+100*h/n+'%"></i></span></td><td><strong>'+(100*h/n).toFixed(1)+'%</strong></td><td>'+m.toFixed(3)+'</td></tr>'}).join('');
+let inside=ids.filter(i=>R.混合[i]<=8).length;
+$('recall').textContent='混合检索前 8 块找回 '+inside+' 道题的目标章节，另有 '+(n-inside)+' 道题无法靠本轮重排找回。';
+let counts=[0,0,0,0],f=$('filter').selectedIndex;
+$('details').innerHTML=ids.map(i=>{
+let a=base[i],b=R.重排序[i],s=hit(a)?(hit(b)?3:1):(hit(b)?0:2);counts[s]++;
+if(f==0&&s>1||f>0&&f<4&&s!=f-1)return '';
+return '<tr><td>'+Q[i]+'</td><td>'+(a||'未返回')+'</td><td>'+b+'</td><td class="'+(s==1?'lost':'')+'">'+['新增命中','退步','均未命中','均命中'][s]+'</td></tr>'}).join('')||'<tr><td colspan="4">无符合条件的题目</td></tr>';
+$('summary').textContent='新增命中 '+counts[0]+'　退步 '+counts[1]+'　均未命中 '+counts[2]+'　均命中 '+counts[3]
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=update);update()</script></html>

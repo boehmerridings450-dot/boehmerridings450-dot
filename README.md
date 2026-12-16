@@ -1,8 +1,16 @@
-# 龙声杰 · AI 应用开发与产品交付
+# 龙声杰 · AI 应用开发与企业交付
 
-我做过制造业 ERP、视频粗剪与电商工作流。这里收录了可以直接操作的产品案例、离线评测及示例代码。
+我做过制造业 ERP、外贸询盘处理和电商内容工具。下面三个项目分别回答模型怎么选、失败怎么处理、检索结果怎么验证。
 
-**[打开交互作品集](https://boehmerridings450-dot.github.io/boehmerridings450-dot/)**　·　[24 秒匹配回放](https://boehmerridings450-dot.github.io/boehmerridings450-dot/matching.mp4)
+**[打开交互作品集](https://boehmerridings450-dot.github.io/boehmerridings450-dot/)**
+
+| 源码 | 实验 | 演示 |
+|---|---|---|
+| [AgentEval](https://github.com/boehmerridings450-dot/AgentEval) | 同一批 36 条合成询盘，比较两款模型的误判、P95 延迟和费用。 | [交互](https://boehmerridings450-dot.github.io/boehmerridings450-dot/agenteval/web/) · [12 秒回放](https://boehmerridings450-dot.github.io/boehmerridings450-dot/demos/AgentEval.mp4) |
+| [ModelRouter](https://github.com/boehmerridings450-dot/ModelRouter) | 切换 6 组故障，查看超时重试、备用模型与人工复核。 | [交互](https://boehmerridings450-dot.github.io/boehmerridings450-dot/agenteval/web/router.html) · [12 秒回放](https://boehmerridings450-dot.github.io/boehmerridings450-dot/demos/ModelRouter.mp4) |
+| [Enterprise-RAG](https://github.com/boehmerridings450-dot/boehmerridings450-dot/tree/main/Enterprise-RAG) | 48 条改写中，重排让 8 条进入前三，另有 2 条退步。 | [交互](https://boehmerridings450-dot.github.io/boehmerridings450-dot/rag/) · [12 秒回放](https://boehmerridings450-dot.github.io/boehmerridings450-dot/demos/Enterprise-RAG.mp4) |
+
+## 业务案例
 
 | 推荐体验 | 可以检查什么 |
 | --- | --- |
