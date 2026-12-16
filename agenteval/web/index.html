@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentEval · 外贸询盘评测</title>
+<link rel="stylesheet" href="style.css">
+<body><main id="app" v-cloak>
+<header><b><i>∿</i> AgentEval</b><span>外贸询盘评测</span><small>{{cfg.storage || '离线报告'}} · 合成数据</small></header>
+<nav><button v-for="(_,k) in reports" :class="{active:tab==k}" @click="pick(k)">{{k}}</button>
+<select v-if="history.length" @change="restore($event.target.value);$event.target.value=''"><option value="">历史记录</option><option v-for="h in history" :value="h.id">{{new Date(h.time).toLocaleString()}} {{h.title}}</option></select>
+<div></div><button @click="save">↓ 导出 JSON</button><button v-if="cfg.storage" class="run" @click="open=!open">＋ 新建评测</button></nav>
+<form v-if="open" @submit.prevent="run">
+<select v-model="q.kind" @change="q.n=q.kind=='models'?18:546"><option value="rules">规则回归</option><option value="models" :disabled="!cfg.models.length">本地模型 A/B</option></select>
+<label>样本数 <input type="number" min="1" :max="q.kind=='rules'?546:54" v-model.number="q.n" required></label>
+<template v-if="q.kind=='models'"><label v-for="side in ['a','b']">{{side.toUpperCase()}} <select v-model="q[side]"><option v-for="m in cfg.models">{{m}}</option></select><select v-model="q['v'+side]"><option v-for="(_,v) in cfg.prompts">{{v}}</option></select></label>
+<select v-model="q.judge"><option value="">不启用辅助裁判</option><option v-for="m in cfg.models" :value="m">裁判 · {{m}}</option></select></template>
+<button class="run" :disabled="busy">{{busy?'运行中…':'运行对比'}}</button>
+<span v-if="!cfg.models.length">未配置本地模型，可复跑规则。</span></form>
+<p v-if="error">{{error}}</p>
+<section class="intro"><div><small>TRADE AGENT &nbsp; / &nbsp; {{l.hash}}</small>
+<h1>{{tab=='新样本验证'?'换一批询盘，判断还能保持一致吗？':tab=='盲测复盘'?'改写提示词后，哪些询盘判对了？':tab=='规则回归'?'来源与字段校验，修复了哪些漏判？':'评测结果对比'}}</h1>
+<p>{{tab=='新样本验证'?'固定 v3 后新增 12 条组合场景。A 为历史规则，B 为 DSH 单次盲测。仅比较本批结果。':tab=='盲测复盘'?'DSH 两次独立批处理，同一组 18 条合成询盘。按接口标签严格计分，改版使用了首轮反馈。':l.version=='规则'?'同一套合成输入逐条运行，包含重复模板。统计规则符合度，不代表线上准确率。':'逐条比较路由标签。辅助裁判仅供参考，不参与主分数。'}}</p></div></section>
+<section class="cards">
+<article v-for="(s,i) in [l,r]"><small>{{i?'B':'A'}}　{{s.name}} · {{s.version}}</small><strong>{{pct(s)}}<em>{{s.hit}} / {{s.count}}</em></strong><div class="track"><div :style="{width:pct(s)}"></div></div></article>
+<article><small>严格匹配率变化</small><strong>{{delta>0?'+':''}}{{delta}}<em>个百分点</em></strong><span>修复 {{d.changes.修复}}　退化 {{d.changes.退化}}　均错 {{d.changes.均错}}</span></article>
+</section>
+<details><summary>查看提示词、延迟与 Token 统计</summary><div class="pair"><div v-for="s in [l,r]"><b>{{s.name}} · {{s.version}}</b><p>{{s.prompt||'本地 Python 规则，无模型调用'}}</p>
+P95 {{s.p95==null?'未采集':s.p95+' ms'}}　Token {{s.tokens??'未采集'}}　{{s.judge?'裁判 '+s.judge:''}}</div></div></details>
+<section class="board"><div class="box"><h2>样本对照 <small>{{filtered.length}} 条</small></h2>
+<div class="tools"><button v-for="f in ['全部','修复','退化','均错']" @click="filter=f;page=0;focus=0" :class="{active:filter==f}">{{f}}</button>
+<input placeholder="搜索编号或场景" v-model.trim="search" @input="page=0;focus=0"></div>
+<table><thead><tr><th>编号 / 场景</th><th>预期</th><th>A</th><th>B</th></tr></thead>
+<tbody><tr v-for="(x,j) in visible" :class="{picked:j==focus}" @click="focus=j"><td>{{x.a.id}}　{{x.a.group}}</td><td>{{x.a.expected}}</td><td v-for="s in [x.a,x.b]" :class="{bad:!s.ok}">{{s.original || s.predicted}}</td></tr></tbody></table>
+<p v-if="!visible.length">没有符合筛选条件的样本</p>
+<footer><button :disabled="!page" @click="page--;focus=0">上一页</button> {{page+1}} / {{Math.ceil(filtered.length/8)||1}} <button :disabled="(page+1)*8>=filtered.length" @click="page++;focus=0">下一页</button></footer></div>
+<aside class="box" v-if="sel"><h2>诊断 <small>{{sel.a.id}}</small></h2>
+<b>{{reason(sel.a)}} → {{reason(sel.b)}}</b><p>预期 {{sel.a.expected}}　·　{{sel.a.group}}</p>
+<div v-for="s in [sel.a,sel.b]"><p v-if="s.review">{{s.review}}</p></div>
+<small>本轮输入 · 空白字符已转义</small><pre>{{fmt(sel.a.row)}}</pre><small>历史询盘</small><pre>{{sel.a.history.length?fmt(sel.a.history[0]):'无'}}</pre>
+</aside></section>
+<footer>AgentEval　/　龙声杰　·　合成询盘不含真实客户信息</footer>
+</main><script src="vue.global.prod.js"></script><script src="results.js"></script><script src="ui.js"></script></body></html>

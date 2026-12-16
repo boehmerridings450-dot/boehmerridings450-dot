@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${AGENTEVAL_PASSWORD:?set AGENTEVAL_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 15
+      timeout: 3s
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8769:8769"]
+    environment:
+      DATABASE_URL: postgresql://postgres:${AGENTEVAL_PASSWORD}@db/postgres
+      OLLAMA_URL: http://host.docker.internal:11434
+      EVAL_MODELS: ${EVAL_MODELS:-}
+volumes:
+  db:

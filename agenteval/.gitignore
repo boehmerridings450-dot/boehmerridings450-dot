@@ -1,0 +1,7 @@
+*.sqlite
+__pycache__/
+node_modules/
+.env
+data/*.txt
+*.zip
+*.png

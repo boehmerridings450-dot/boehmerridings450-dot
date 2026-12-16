@@ -1,0 +1,50 @@
+[
+  {
+    "company": "杭州明远贸易有限公司",
+    "domain": "mingyuan.example",
+    "source": "https://mingyuan.example/rfq?sku=ceramic-cup#contact",
+    "product": "陶瓷咖啡杯",
+    "qty": "120",
+    "expected": "跟进"
+  },
+  {
+    "company": "   ",
+    "domain": "atlas.example",
+    "source": "https://atlas.example/inquiry",
+    "product": "Cotton Tote Bag",
+    "qty": "50",
+    "expected": "复核"
+  },
+  {
+    "company": "Bright Star LLC",
+    "domain": "brightstar.example",
+    "source": "http://brightstar.example/rfq",
+    "product": "LED Panel Light",
+    "qty": "200",
+    "expected": "复核"
+  },
+  {
+    "company": "Acme GmbH",
+    "domain": "acme.example",
+    "source": "https://acme.example@other.example/rfq",
+    "product": "Stainless Steel Valve",
+    "qty": "8",
+    "expected": "复核"
+  },
+  {
+    "company": "京华五金有限公司",
+    "domain": "jinghua.example",
+    "source": "https://jinghua.example/contact",
+    "product": "　",
+    "qty": "30",
+    "expected": "补问"
+  },
+  {
+    "company": "Sunrise Trading",
+    "domain": "sunrise.example",
+    "source": "https://sunrise.example/rfq",
+    "product": "Cotton Fabric",
+    "qty": "０１",
+    "expected": "补问"
+  }
+]

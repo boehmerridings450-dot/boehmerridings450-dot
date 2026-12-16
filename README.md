@@ -6,6 +6,7 @@
 
 | 推荐体验 | 可以检查什么 |
 | --- | --- |
+| [AgentEval · 评测看板](https://boehmerridings450-dot.github.io/boehmerridings450-dot/agenteval/web/) | [项目源码](agenteval/) · 逐条复盘 4 个错误，另看 12 条新增样本与 546 条规则回归 |
 | [视频粗剪 · 匹配决策](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#cut) | 固定第一名得分，提高第二名得分，观察何时转人工 |
 | [ERP · 发货分摊](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#erp) | 两行相同物料，已发 12 件时检查两行余额 |
 | [企业知识检索 · Top K](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#search) | 查看 12 道离线题的目标章节排名，比较 Top 1 到 Top 5 |
