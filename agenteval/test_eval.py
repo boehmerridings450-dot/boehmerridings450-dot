@@ -6,6 +6,14 @@ from app import app
 from engine import *
 
 class Checks(unittest.TestCase):
+    def test_paired(self):
+        from benchmark import paired,guard_replay
+        d=paired()
+        assert (d['left']['hit'],d['right']['hit'],guard_replay())==(36,31,34)
+        for s in [d['left'],d['right']]:
+            assert s['p95']==sorted(x['ms'] for x in s['rows'])[34]
+            assert 0<=s['cached']<=s['tin'] and s['cost']>0
+
     def test_fixture(self):
         cs=sample(546)
         assert len({c['id'] for c in cs})==546

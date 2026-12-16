@@ -19,6 +19,10 @@ with sync_playwright() as p:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url)
         page.set_default_timeout(4500)
+        page.locator('.stats').wait_for()
+        assert page.evaluate('document.body.scrollWidth<=innerWidth')
+        if w>400:page.screenshot(path='models.png',full_page=True)
+        page.get_by_text('盲测复盘',exact=True).click()
         page.get_by_text('新客户跟进',exact=True).first.wait_for()
         assert page.locator('tbody tr').count()==4
         assert page.evaluate('document.body.scrollWidth<=innerWidth')

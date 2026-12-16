@@ -1,6 +1,7 @@
 Vue.createApp({
- data:()=>({reports:window.reports,tab:'盲测复盘',d:window.reports.盲测复盘,filter:'修复',search:'',page:0,focus:0,cfg:{models:[]},history:[],open:false,busy:false,error:'',q:{kind:'rules',n:546,a:'',b:'',va:'v2',vb:'v3',judge:''}}),
+ data:()=>({reports:window.reports,tab:'模型实测',d:window.reports.模型实测,filter:'全部',search:'',page:0,focus:0,cfg:{models:[]},history:[],open:false,busy:false,error:'',q:{kind:'rules',n:546,a:'',b:'',va:'v2',vb:'v3',judge:''}}),
  computed:{
+  live(){return this.tab=='模型实测'},
   l(){return this.d.left},r(){return this.d.right},
   delta(){return +((this.r.hit-this.l.hit)*100/this.l.count).toFixed(1)},
   filtered(){return this.l.rows.map((a,i)=>({a,b:this.r.rows[i]})).filter(({a,b})=>(this.filter=='全部'||this.filter==(a.ok?(b.ok?'均对':'退化'):(b.ok?'修复':'均错')))&&(a.id+a.group).toLowerCase().includes(this.search.toLowerCase()))},

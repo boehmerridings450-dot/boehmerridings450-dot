@@ -15,16 +15,18 @@
 <span v-if="!cfg.models.length">未配置本地模型，可复跑规则。</span></form>
 <p v-if="error">{{error}}</p>
 <section class="intro"><div><small>TRADE AGENT &nbsp; / &nbsp; {{l.hash}}</small>
-<h1>{{tab=='新样本验证'?'换一批询盘，判断还能保持一致吗？':tab=='盲测复盘'?'改写提示词后，哪些询盘判对了？':tab=='规则回归'?'来源与字段校验，修复了哪些漏判？':'评测结果对比'}}</h1>
-<p>{{tab=='新样本验证'?'固定 v3 后新增 12 条组合场景。A 为历史规则，B 为 DSH 单次盲测。仅比较本批结果。':tab=='盲测复盘'?'DSH 两次独立批处理，同一组 18 条合成询盘。按接口标签严格计分，改版使用了首轮反馈。':l.version=='规则'?'同一套合成输入逐条运行，包含重复模板。统计规则符合度，不代表线上准确率。':'逐条比较路由标签。辅助裁判仅供参考，不参与主分数。'}}</p></div></section>
+<h1>{{live?'同一批询盘，Flash 和 Pro 怎么选？':tab=='新样本验证'?'换一批询盘，判断还能保持一致吗？':tab=='盲测复盘'?'改写提示词后，哪些询盘判对了？':tab=='规则回归'?'来源与字段校验，修复了哪些漏判？':'评测结果对比'}}</h1>
+<p>{{live?'36 条合成询盘，固定 v3 提示词。每条各调用一次，按标签严格匹配。费用按实测缓存量及空闲时段单价估算。':tab=='新样本验证'?'固定 v3 后新增 12 条组合场景。A 为历史规则，B 为 DSH 单次盲测。仅比较本批结果。':tab=='盲测复盘'?'DSH 两次独立批处理，同一组 18 条合成询盘。按接口标签严格计分，改版使用了首轮反馈。':l.version=='规则'?'同一套合成输入逐条运行，包含重复模板。统计规则符合度，不代表线上准确率。':'逐条比较路由标签。辅助裁判仅供参考，不参与主分数。'}}</p></div></section>
 <section class="cards">
 <article v-for="(s,i) in [l,r]"><small>{{i?'B':'A'}}　{{s.name}} · {{s.version}}</small><strong>{{pct(s)}}<em>{{s.hit}} / {{s.count}}</em></strong><div class="track"><div :style="{width:pct(s)}"></div></div></article>
-<article><small>严格匹配率变化</small><strong>{{delta>0?'+':''}}{{delta}}<em>个百分点</em></strong><span>修复 {{d.changes.修复}}　退化 {{d.changes.退化}}　均错 {{d.changes.均错}}</span></article>
+<article><small>{{live?'严格匹配率差值 B − A':'严格匹配率变化'}}</small><strong>{{delta>0?'+':''}}{{delta}}<em>个百分点</em></strong><span>{{live?'仅 B 对':'修复'}} {{d.changes.修复}}　{{live?'仅 A 对':'退化'}} {{d.changes.退化}}　均错 {{d.changes.均错}}</span></article>
 </section>
+<section v-if="live" class="box stats"><table><thead><tr><th>模型</th><th>P50 / P95 (ms)</th><th>输入 / 输出 Token</th><th>缓存命中 Token</th><th>36 条估算费用</th></tr></thead><tbody><tr v-for="s in [l,r]"><td>{{s.name}}</td><td>{{s.p50}} / {{s.p95}}</td><td>{{s.tin}} / {{s.tout}}</td><td>{{s.cached}}</td><td>¥{{s.cost.toFixed(5)}}</td></tr></tbody></table>
+<p>Pro 的 5 条错例中，T191、H02、D003 使用 HTTP。将非 HTTPS 来源直接转复核，离线回放从 31/36 提至 34/36。上表保留原始成绩。</p><small>2026.12.17 · 72 次 API 请求 · 关闭思考 · 单轮测量，含网络往返 · <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">计价依据</a></small></section>
 <details><summary>查看提示词、延迟与 Token 统计</summary><div class="pair"><div v-for="s in [l,r]"><b>{{s.name}} · {{s.version}}</b><p>{{s.prompt||'本地 Python 规则，无模型调用'}}</p>
 P95 {{s.p95==null?'未采集':s.p95+' ms'}}　Token {{s.tokens??'未采集'}}　{{s.judge?'裁判 '+s.judge:''}}</div></div></details>
 <section class="board"><div class="box"><h2>样本对照 <small>{{filtered.length}} 条</small></h2>
-<div class="tools"><button v-for="f in ['全部','修复','退化','均错']" @click="filter=f;page=0;focus=0" :class="{active:filter==f}">{{f}}</button>
+<div class="tools"><button v-for="f in ['全部','修复','退化','均错']" @click="filter=f;page=0;focus=0" :class="{active:filter==f}">{{live&&f=='修复'?'仅 B 对':live&&f=='退化'?'仅 A 对':f}}</button>
 <input placeholder="搜索编号或场景" v-model.trim="search" @input="page=0;focus=0"></div>
 <table><thead><tr><th>编号 / 场景</th><th>预期</th><th>A</th><th>B</th></tr></thead>
 <tbody><tr v-for="(x,j) in visible" :class="{picked:j==focus}" @click="focus=j"><td>{{x.a.id}}　{{x.a.group}}</td><td>{{x.a.expected}}</td><td v-for="s in [x.a,x.b]" :class="{bad:!s.ok}">{{s.original || s.predicted}}</td></tr></tbody></table>
