@@ -2,6 +2,8 @@
 
 我关注 AI 在业务流程里最容易出错的环节。比如，客户把 10 件改成 20 件，系统应该提醒销售，还是把消息当成重复询盘？
 
+**[打开在线作品集](https://boehmerridings450-dot.github.io/boehmerridings450-dot/)**　·　[询盘核验](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#trade)　·　[多账号运营](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#commerce)　·　[商品分镜](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#creative)　·　[回归评测](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#eval)
+
 **[下载离线作品集](https://github.com/boehmerridings450-dot/boehmerridings450-dot/archive/HEAD.zip)** · 解压后双击 `index.html`，无需登录或 API Key。
 
 | 场景 | 可以验证的行为 | 查看实现 |
@@ -11,7 +13,7 @@
 | CreativeStudio · 商品内容 | 品类冲突先确认，缺镜头时输出补拍清单 | [分镜规则](https://github.com/boehmerridings450-dot/boehmerridings450-dot/blob/HEAD/creative.py) |
 | AgentEval · 离线回归 | 逐条比对预期和实际结果，按类别统计错例 | [评测脚本](https://github.com/boehmerridings450-dot/boehmerridings450-dot/blob/HEAD/evaluate.py) |
 
-### 复现一次漏单
+### [在线对比两种判断规则](https://boehmerridings450-dot.github.io/boehmerridings450-dot/#eval)
 
 ```mermaid
 flowchart LR
