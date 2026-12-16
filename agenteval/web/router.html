@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelRouter · 询盘路由</title><link rel="stylesheet" href="style.css">
+<style>
+a{color:#087568;text-decoration:none}header a{margin-left:auto}.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.flow b{padding:12px;border:1px solid #bbccda;border-radius:9px;background:#f2f7fb}.flow b.err{color:#9c3e1a;background:#fff3ec;border-color:#f4c9b1}.flow b.end{color:#fff;background:#087568;border:none}.box{margin:16px 0}button{font-size:13px}article{overflow-wrap:anywhere}.tag{display:inline-block;color:#087568;font:600 12px Consolas;letter-spacing:1px;margin-top:22px}.box p{margin:10px 0}.box small{line-height:2}footer{padding:25px}strong{font-size:28px}@media(max-width:680px){.cards{grid-template-columns:1fr}strong{font-size:22px}em{display:inline;margin-left:8px}}
+</style>
+<body><main id="router" v-cloak>
+<header><b><i>∿</i> ModelRouter</b><span>询盘路由网关</span><a href="./">返回 AgentEval ↗</a></header>
+<div class="tag">01　/　REPLAY</div><h1>哪些询盘可以省下一次模型调用？</h1>
+<p>回放 AgentEval 的 36 条合成询盘。先校验公司与来源，仅把通过校验的请求交给模型。这里使用已保存的响应，不产生费用。</p>
+<section class="cards">
+<article><small>冷启动 · 直接转复核</small><strong>{{d.cold.guard}}<em>/ {{d.n}} 条</em></strong><span>公司缺失、域名不符或 URL 异常</span></article>
+<article><small>冷启动 · 模型调用</small><strong>{{d.cold.calls}}<em>减少 {{(d.cold.guard*100/d.n).toFixed(1)}}%</em></strong><span>与逐条调用相比，回放命中 {{d.hit}} / {{d.n}}</span></article>
+<article><small>缓存有效期内 · 原样重放</small><strong>{{d.warmCalls}}<em>次新增调用</em></strong><span>同批输入全部重复，非实际命中率</span></article>
+</section>
+<section class="box"><small>02　/　故障注入 · 点击查看测试记录</small>
+<h2>主模型出错，下一步怎么走？</h2>
+<div class="tools"><button v-for="(x,i) in d.checks" @click="idx=i" :class="{active:idx===i}">{{names[i]}}</button></div>
+<div class="flow"><template v-for="step in item.trace"><b :class="{err:step.status!='ok'}">{{step.model=='deepseek-flash'?'Flash':'Pro'}} · {{step.status}}</b> → </template><b class="end">{{out[item.route]}}</b></div>
+<p>{{note[idx]}}</p><small>DSH 设计 6 组故障序列，Python 模拟上游响应，校验调用顺序和最终路由。两个模型共用供应商，服务整体不可用时交人工。</small></section>
+<section class="box"><small>03　/　单进程异步测试 · 模拟上游等待 20 ms</small><h2>相同请求合并，不同请求限流</h2>
+<p>100 个相同请求同时到达，{{d.burst.joined}} 个等待首个结果，实际调用模拟上游 {{d.burst.calls}} 次。</p>
+<p>100 个不同请求同时到达，测试限额为每秒 40 个。放行 {{d.limited.requests}} 个，返回 {{d.limited.limited}} 个 HTTP 429，上游峰值并发为 {{d.peak}}。</p>
+<small>两组实验分别运行，使用不同的限额。结果仅验证控制逻辑，不能推算生产吞吐量。</small></section>
+<footer>龙声杰　/　<a href="https://github.com/boehmerridings450-dot/boehmerridings450-dot/blob/main/agenteval/router.py">查看网关源码 ↗</a></footer>
+</main><script src="vue.global.prod.js"></script><script src="router-data.js"></script>
+<script>
+Vue.createApp({data:()=>({d:window.routerReport,idx:2,names:['超时','服务异常','连续超时','重试后限流','格式错误','双模型失败'],out:{primary:'主模型返回',backup:'备用模型返回',manual:'转人工复核'},note:['首次超时只重试一次，避免无限等待。','服务暂时不可用，短暂等待后重试主模型。','两次超时后改用备用模型。','重试遇到限流，跳过主模型，调用备用模型。','返回的标签不符合接口约定，直接切换备用模型。','主模型被限流，备用模型也不可用。返回人工复核标记，不缓存失败结果。']}),computed:{item(){return this.d.checks[this.idx]}}}).mount('#router')
+</script></body></html>

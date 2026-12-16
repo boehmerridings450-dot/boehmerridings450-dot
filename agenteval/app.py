@@ -72,4 +72,6 @@ def load(key:str):
     if not rows:raise HTTPException(404)
     return json.loads(rows[0][0])
 
+from router import attach
+attach(app)
 app.mount('/',StaticFiles(directory=ROOT/'web',html=True))

@@ -2,7 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentEval · 外贸询盘评测</title>
 <link rel="stylesheet" href="style.css">
 <body><main id="app" v-cloak>
-<header><b><i>∿</i> AgentEval</b><span>外贸询盘评测</span><small>{{cfg.storage || '离线报告'}} · 合成数据</small></header>
+<header><b><i>∿</i> AgentEval</b><a href="router.html" style="color:#087568">ModelRouter 路由演示 ↗</a><small>{{cfg.storage || '离线报告'}} · 合成数据</small></header>
 <nav><button v-for="(_,k) in reports" :class="{active:tab==k}" @click="pick(k)">{{k}}</button>
 <select v-if="history.length" @change="restore($event.target.value);$event.target.value=''"><option value="">历史记录</option><option v-for="h in history" :value="h.id">{{new Date(h.time).toLocaleString()}} {{h.title}}</option></select>
 <div></div><button @click="save">↓ 导出 JSON</button><button v-if="cfg.storage" class="run" @click="open=!open">＋ 新建评测</button></nav>

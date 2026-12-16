@@ -1,0 +1,1 @@
+[{"events":["timeout","ok"],"expect":"primary"},{"events":["503","ok"],"expect":"primary"},{"events":["timeout","timeout","ok"],"expect":"backup"},{"events":["503","429","ok"],"expect":"backup"},{"events":["invalid","ok"],"expect":"backup"},{"events":["429","503"],"expect":"manual"}]

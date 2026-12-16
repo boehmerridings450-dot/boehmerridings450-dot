@@ -1,4 +1,6 @@
 services:
+  cache:
+    image: redis:7-alpine
   db:
     image: postgres:16-alpine
     environment:
@@ -17,6 +19,7 @@ services:
         condition: service_healthy
     ports: ["127.0.0.1:8769:8769"]
     environment:
+      REDIS_URL: redis://cache:6379/0
       DATABASE_URL: postgresql://postgres:${AGENTEVAL_PASSWORD}@db/postgres
       OLLAMA_URL: http://host.docker.internal:11434
       EVAL_MODELS: ${EVAL_MODELS:-}
