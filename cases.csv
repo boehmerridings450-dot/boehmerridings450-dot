@@ -1,0 +1,25 @@
+company,domain,source,product,qty,expected
+Alpha Tools,a.example,https://a.example/p,drill,500,跟进
+ALPHA-TOOLS,a.example,https://a.example/p,drill,500,重复
+Alpha Tools,a.example,https://a.example/p,drill,500,重复
+Alpha Tools,b.example,https://b.example/request,bag,200,复核
+Beta,a.example,https://a.example/p,drill,600,复核
+Cora,c.example,https://other.example/p,case,5,复核
+Delta,d.example,,box,1,复核
+Echo,e.example,https://e.example/p,box,,补问
+Echo,e.example,https://e.example/p,box,20,跟进
+Foxtrot,f.example,https://f.example/p,,5,补问
+Gamma,g.example,https://g.example/p,bag,0,补问
+Hotel,h.example,https://h.example/p,pen,20,跟进
+HOTEL,h.example,https://h.example/p,pen,20,重复
+Iris,i.example,https://i.example/p,bag,5k,补问
+Juliet,j.example,https://j.example/p,box,2,跟进
+Kilo,k.example,https://k.example/p,case,25,跟进
+Lima,l.example,https://l.example/p,chair,30,跟进
+Mike,m.example,https://m.example/p,desk,15,跟进
+Nova,n.example,https://n.example/p,bag,10,跟进
+Ａｌｐｈａ　Ｔｏｏｌｓ,a.example,https://a.example/p,drill,500,重复
+Orion,o.example,https://o.example/p,box,31,跟进
+Ｌｉｍａ,l.example,https://l.example/q,chair,30,重复
+Zen,z.example,https://z.example/p,frame,10,跟进
+Zen,z.example,https://z.example/p,frame,20,复核
